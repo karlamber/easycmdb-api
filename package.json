@@ -39,18 +39,18 @@
 	"devDependencies": {
 		"@eslint/js": "^9.39.4",
 		"@types/aws-lambda": "^8.10.164",
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.11",
 		"@types/pg": "^8.23.1",
-		"dependency-cruiser": "^18.8.0",
+		"dependency-cruiser": "^18.9.0",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.15.0",
+		"eslint": "^10.16.0",
 		"globals": "^17.14.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.6.1",
+		"lint-staged": "^17.6.2",
 		"prettier": "^3.10.1",
 		"typescript": "^5.8.3",
-		"typescript-eslint": "^8.73.0",
-		"vitest": "^5.1.1"
+		"typescript-eslint": "^8.74.0",
+		"vitest": "^5.1.2"
 	},
 	"lint-staged": {
 		"**/*.ts": [

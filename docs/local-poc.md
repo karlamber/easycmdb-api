@@ -116,10 +116,10 @@ The example settings already match the database container and set up two demo us
 npm run dev
 ```
 
-Leave this Terminal window open; the API runs until you press Ctrl+C. Check it from a second window:
+Leave this Terminal window open; the API runs until you press Ctrl+C. Check it from a second window. `curl` asks for the password; type `viewer`:
 
 ```bash
-curl -u viewer:viewer http://127.0.0.1:3000/api/me
+curl -u viewer http://127.0.0.1:3000/api/me
 ```
 
 You should get back `{"user":"viewer","role":"viewer"}`.

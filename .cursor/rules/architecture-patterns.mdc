@@ -58,6 +58,8 @@ The composition root `src/handler.ts` is exempt: it imports concrete adapters fr
 
 To maintain clean layer boundaries, use distinct type patterns for domain input and output.
 
+In this repo today, the CRUD services take `Create{Entity}Input` / `Update{Entity}Input` types defined next to the entity in `src/domain/{entity}.ts`, and return the entity type itself. Follow that for CRUD changes. The Command, Param and Projection files below are for use cases that go beyond CRUD; none exist yet.
+
 **Commands** — input types representing intent to change state; plain TypeScript types (no decorators).
 - Located in: `domain/services/{service-name}/{action}.command.ts` (or colocated with the consumer)
 - Naming: `{Action}{Entity}Command`
@@ -113,6 +115,7 @@ HTTP Request → zod schema (validate) → Application Service → Domain → Pr
 **Dependencies**:
 - Can inject: domain ports (Repository interfaces), other domain abstractions
 - Cannot depend on: `infrastructure/`, `interfaces/`, other application services (creates tight coupling — extract a transaction script if you need shared logic)
+- Existing exception: `LandscapeEnvironmentCrudService` takes `HostingProviderCrudService`. Don't copy this pattern.
 
 **Example**:
 
@@ -263,7 +266,6 @@ export class PgApplicationRepository implements ApplicationRepository {
 - Plain TypeScript types or classes (no ORM decorators — argus uses `pg` directly)
 - Located in: `src/domain/{entity}.ts`
 - Naming: a type per aggregate (`Application`, `Landscape`, etc.)
-- Branded ID types preferred for type-safe IDs
 
 ### HTTP Schemas / DTOs (Interfaces Layer)
 
@@ -286,7 +288,7 @@ argus-api-lambda has **no DI container**. Wiring is explicit:
 ```typescript
 // src/handler.ts (composition root)
 const config = loadConfig();
-const pool = getOrCreatePool(config);
+const pool = getOrCreatePool(config, baseLogger);
 
 const deps: RouterDeps = {
 	config,
@@ -331,7 +333,7 @@ Patterns at the same level should not inject each other (Service → Service, TS
 - Define repository ports in `domain/`; implement them in `infrastructure/`.
 - Wire concrete adapters in `handler.ts`.
 - Validate HTTP input with zod schemas in `interfaces/http/schemas.ts` and map to domain `Input`/`Command` types before calling application services.
-- Use kebab-case file names with type-suffixes (`.service.ts`, `.pg-repository.ts`, `.command.ts`, `.projection.ts`).
+- Use kebab-case file names with type-suffixes (`-crud.service.ts`, `.pg-repository.ts`; `.command.ts` / `.projection.ts` once a non-CRUD use case needs them).
 
 ❌ Don't
 - Don't import `pg` or `zod` from anything in `src/domain/`.

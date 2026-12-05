@@ -27,6 +27,7 @@ OpenAPI: the document is built in code (`src/interfaces/http/openapi/`) and serv
 ## Schema changes (dual-write)
 
 The Lambda never runs DDL. Every schema change does all of the following:
+
 1. Add `db/migrations/YYYYMMDDHHMMSS_description.sql`. It must be additive and idempotent (`IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`). Never edit a migration that may already have been applied.
 2. Fold the end-state DDL into `db/bootstrap.sql` (and the landscape `initial-config.sql` files, which live outside this repo). These snapshots don't ALTER.
 3. Stamp the version in the snapshot's `argus.schema_migrations` inserts (`npm run migrate:stamps`), then verify with `npm run migrate:check-bootstrap -- db/bootstrap.sql`.
@@ -40,8 +41,8 @@ Deploy order is expand first: apply the SQL, then deploy code that uses it. Drop
 - File names are kebab-case with a role suffix (`*-crud.service.ts`, `*.pg-repository.ts`). An entity's input types (`Create*Input`, `Update*Input`) live with the entity in `src/domain/<entity>.ts`. Don't add a `domain/types/` folder.
 - Application services don't depend on other application services. The `HostingProviderCrudService` injected into `LandscapeEnvironmentCrudService` is an existing exception, not a pattern to copy.
 - Tests (these conventions are for new tests; existing tests follow them only partly, so don't rewrite old tests to match unless asked):
-  - Location: a `__tests__/` folder next to the code, named `<source-file>.test.ts`. Vitest only discovers `src/**/__tests__/**/*.test.ts`.
-  - Names: the system under test is `target`, mocks end in `Mock`, and spies end in `Spy`.
-  - Structure: `// Arrange` / `// Act` / `// Assert` comments, with given/when/then descriptions.
-  - Assertions: prefer `toHaveBeenNthCalledWith`.
+    - Location: a `__tests__/` folder next to the code, named `<source-file>.test.ts`. Vitest only discovers `src/**/__tests__/**/*.test.ts`.
+    - Names: the system under test is `target`, mocks end in `Mock`, and spies end in `Spy`.
+    - Structure: `// Arrange` / `// Act` / `// Assert` comments, with given/when/then descriptions.
+    - Assertions: prefer `toHaveBeenNthCalledWith`.
 - For non-trivial or ambiguous changes, confirm the plan before editing. Ask before expanding scope, and always ask before touching prod, IAM/Cognito, networking or secrets.

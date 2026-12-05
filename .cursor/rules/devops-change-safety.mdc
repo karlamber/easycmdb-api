@@ -24,7 +24,7 @@ Loop in the principal engineer before:
 
 ## Secrets
 
-No secrets in workflow files, commit messages, or logs. App config at runtime comes from SSM via `container_secrets`. GitHub Secrets only when SSM is not viable.
+No secrets in workflow files, commit messages, or logs. The Lambda reads its runtime config from environment variables, parsed in `src/config.ts`; the infrastructure that sets them lives outside this repo. Store secret values in SSM, and use GitHub Secrets only when SSM is not viable.
 
 ## When unsure
 

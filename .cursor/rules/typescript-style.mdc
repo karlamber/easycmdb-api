@@ -5,9 +5,8 @@ alwaysApply: true
 ---
 ## Type System
 - Use const assertions over enums with type extraction
-- Use types over interfaces
+- Use types over interfaces, except for the repository ports in `src/domain/repositories.ts`, which are interfaces
 - Never use `any` type
-- Use branded types for type-safe IDs
 - Define return types for all functions explicitly
 
 ## Code Organization
@@ -18,13 +17,15 @@ alwaysApply: true
 - Use immutable data structures
 
 ## Testing
+These conventions are for new tests. Existing tests follow them only partly; don't rewrite old tests to match unless asked.
+
 - Test files location: `__tests__` folder adjacent to SUT
 - Test file naming: `{original-name}.test.ts`
 - Test descriptions: follow given/when/then
 - Test structure: use // Arrange, // Act, // Assert comments
 - Mock naming: suffix with Mock (e.g., serviceMock)
 - Spy naming: suffix with Spy (e.g., methodSpy)
-- Test data: use test-utils for random data generation
+- Test data: use randomly generated data where appropriate
 - Variable naming: use 'target' for system under test
 - Coverage: minimum 80% for all production code
 - Required test for all production code

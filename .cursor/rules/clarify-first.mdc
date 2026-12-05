@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Clarify First, Code Second
 
-Before making any code or configuration changes, gather full understanding of the request. Ambiguity is the enemy of correct IaC.
+Before making any code or configuration changes, gather full understanding of the request. Ambiguity is the enemy of correct changes.
 
 ## Default behavior
 
@@ -15,7 +15,7 @@ For any non-trivial request:
 2. **Ask clarifying questions one at a time**, walking down the decision tree branch by branch. Resolve each branch's dependent decisions before moving on.
 3. **Recommend an answer** for every question with brief reasoning. The user can confirm or override.
 4. **Present a brief plan** (files to touch, order of operations, expected blast radius) before writing.
-5. **Wait for explicit confirmation** before editing files, running `terragrunt`, or any AWS API call.
+5. **Wait for explicit confirmation** before editing files, running a migration or deploy script, or any AWS API call.
 
 Use the `AskQuestion` tool when available so the user can pick from structured options.
 
@@ -31,22 +31,22 @@ If in doubt, ask.
 
 ## Scope expansion
 
-If fulfilling a request requires changes outside the original scope (e.g. fixing one stack requires editing a shared module, or a new dependency must be added to another stack), **pause and ask** before expanding scope. Do not silently grow the change.
+If fulfilling a request requires changes outside the original scope (e.g. a route change also needs a schema migration, or a fix needs a new npm dependency), **pause and ask** before expanding scope. Do not silently grow the change.
 
 ## Destructive or high-impact changes
 
-Changes touching production, shared infrastructure, IAM, networking, remote state, or secrets must always go through the question flow — even when the user has said "go ahead". See `iac-safety.mdc`.
+Changes touching production, shared infrastructure, IAM, networking, remote state, or secrets must always go through the question flow — even when the user has said "go ahead". See `devops-change-safety.mdc`.
 
 ## Example
 
 Bad:
 
-> User: "Add a log level parameter for perseus."
-> Assistant immediately writes three files.
+> User: "Add an owner email to applications."
+> Assistant immediately writes a migration, schema and repository changes.
 
 Good:
 
-> User: "Add a log level parameter for perseus."
-> Assistant: "Got it — adding a `LOG_LEVEL` parameter for `perseus` in this landscape.
-> Q1: Which environments should this be added to today — `sb` only, or `sb` + `dev`? (recommend `sb` only, then promote)
-> Once you confirm, I'll show you the planned edit to `perseus/ssm_param/terragrunt.hcl` before writing."
+> User: "Add an owner email to applications."
+> Assistant: "Got it — adding an `owner_email` column to `argus.application` and exposing it on the API.
+> Q1: Should it be required on create? (recommend optional, so the migration stays additive and existing rows stay valid)
+> Once you confirm, I'll list the planned edits (migration, `db/bootstrap.sql`, domain type, schema, repository, OpenAPI) before writing."

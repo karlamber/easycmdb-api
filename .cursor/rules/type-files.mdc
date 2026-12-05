@@ -1,5 +1,7 @@
 # Type File Organization
 
+This rule covers Command, Param and Projection files. None exist in this repo yet. An entity's CRUD input types (`Create{Entity}Input`, `Update{Entity}Input`) live in `src/domain/{entity}.ts` with the entity, and that stays as it is.
+
 ## One Type Per File Rule
 
 - Each Command, Param, and Projection type must be in its own file

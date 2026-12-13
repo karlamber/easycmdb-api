@@ -76,7 +76,7 @@ export class PgResourceRepository implements ResourceRepository {
 			params.push(filter.landscapeEnvironmentId);
 		}
 		if (filter.applicationId) {
-			clauses.push(`application_id = $${p++}`);
+			clauses.push(`application_id = $${p}`);
 			params.push(filter.applicationId);
 		}
 

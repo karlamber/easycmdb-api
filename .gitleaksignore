@@ -1,0 +1,7 @@
+# Findings gitleaks may skip. Each line is a fingerprint from a gitleaks
+# report: <commit>:<file>:<rule>:<line>. Only list demo values that are
+# public on purpose, never a real credential.
+
+# docs/local-poc.md once showed the local demo login (viewer/viewer) in a
+# curl command. The current guide prompts for the password instead.
+57cd666d0b8dbbc138acdd273179897a101d8858:docs/local-poc.md:curl-auth-user:122

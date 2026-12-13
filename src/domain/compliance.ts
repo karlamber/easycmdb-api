@@ -26,6 +26,8 @@ export const COMPLIANCE_TAGS = [
 	'CMMC',
 	'CCPA',
 	'SOC2',
+	// --- Payment card industry ---
+	'PCI_DSS',
 	// --- EU privacy ---
 	'GDPR',
 ] as const;

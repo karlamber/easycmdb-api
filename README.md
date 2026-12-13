@@ -140,6 +140,8 @@ A `ZodError` becomes `400` with `{ error: 'Invalid request', details }`. A `Doma
 
 ## Local development
 
+For a step-by-step walkthrough of running the whole stack on a Mac (database, API, web app, and MCP server), with demo data, test scenarios, and troubleshooting, see [Running easyCMDB on your own machine](docs/local-poc.md).
+
 Node 24 (`.nvmrc`), npm. Postgres 17 comes from Docker Compose. Colima (or another engine) has to be running so `docker compose` can reach a daemon.
 
 ```bash

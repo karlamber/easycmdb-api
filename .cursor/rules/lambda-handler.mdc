@@ -40,7 +40,7 @@ let cachedDeps: RouterDeps | undefined;
 function getDeps(): RouterDeps {
 	if (cachedDeps) return cachedDeps;
 	const config = loadConfig();
-	const pool = getOrCreatePool(config);
+	const pool = getOrCreatePool(config, baseLogger);
 	cachedDeps = { /* ... wire services ... */ };
 	return cachedDeps;
 }
@@ -53,7 +53,7 @@ The exported `handler` should be **thin**:
 1. Get cached deps.
 2. Normalize the API Gateway event (v1 or v2) to a single `NormalizedHttpEvent` shape.
 3. Delegate to the router (`routeHttp`).
-4. Catch only at the very edge — for unexpected `Error`s, return a generic 500 with the message. `DomainError` and `ZodError` are translated by the router to proper HTTP responses; do not re-catch them here.
+4. Catch only at the very edge. For unexpected `Error`s, log the error and return a generic `500 { error: 'Internal server error' }` with the request ID, never the error message, which can leak internals. `DomainError` and `ZodError` are translated by the router to proper HTTP responses; do not re-catch them here.
 
 ```typescript
 export async function handler(
@@ -65,15 +65,13 @@ export async function handler(
 		return await routeHttp(normalized, deps);
 	} catch (err) {
 		// Last-resort 500. Domain/validation errors are handled inside routeHttp.
-		const message = err instanceof Error ? err.message : 'Internal error';
-		return {
-			statusCode: 500,
-			headers: { 'content-type': 'application/json; charset=utf-8' },
-			body: JSON.stringify({ error: message }),
-		};
+		// Log the error; never put err.message in the response body.
+		return internalServerErrorResponse(requestId);
 	}
 }
 ```
+
+The real `src/handler.ts` also binds a per-request logger and echoes the request ID; read it before changing the handler.
 
 ## ESM Imports & `.js` Extensions
 
@@ -111,7 +109,7 @@ Implications:
 - The output is **CJS** even though the source is ESM — esbuild handles the conversion.
 - The bundle includes everything reachable from `handler.ts`. Tree-shake by importing only what you need.
 - Anything at module top-level runs once per cold-start. Be intentional about what executes there.
-- AWS SDK v3 modules are NOT pre-included in the runtime — bundle them or add a Lambda Layer (see `scripts/deploy-poc.mjs` for the current zip layout).
+- The Node.js Lambda runtime ships an AWS SDK v3, but you don't control its version. Bundle any `@aws-sdk/*` client you add, so the deployed version matches `package-lock.json` (see `scripts/deploy-poc.mjs` for the current zip layout).
 - Sourcemaps are emitted alongside `handler.js`; keep them for CloudWatch stack traces.
 
 ## Request/Response Conventions

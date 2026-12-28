@@ -38,19 +38,19 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@types/aws-lambda": "^8.10.165",
+		"@types/aws-lambda": "^8.10.166",
 		"@types/node": "^26.6.11",
 		"@types/pg": "^8.23.1",
 		"@typescript/native": "npm:typescript@^7.0.2",
 		"dependency-cruiser": "^18.9.0",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.17.0",
-		"globals": "^17.15.0",
+		"globals": "^17.15.1",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.6.3",
+		"lint-staged": "^17.7.1",
 		"prettier": "^3.10.3",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
-		"typescript-eslint": "^8.76.0",
+		"typescript-eslint": "^8.77.0",
 		"vitest": "^5.1.2"
 	},
 	"lint-staged": {
